@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+{% extends 'books/base.html' %}
+{% block content %}
+<h2>Book Details</h2>
+<table>
+    <tr>
+        <th>Title</th>
+        <td>{{ book.title }}</td>
+    </tr>
+    <tr>
+        <th>Author</th>
+        <td>{{ book.author }}</td>
+    </tr>
+    <tr>
+        <th>Price</th>
+        <td>₹{{ book.price }}</td>
+    </tr>
+    <tr>
+        <th>Published Date</th>
+        <td>{{ book.published_date }}</td>
+    </tr>
+    <tr>
+        <th>Availability</th>
+        <td>
+            {% if book.available %}
+                Available
+            {% else %}
+                Unavailable
+            {% endif %}
+        </td>
+    </tr>
+</table>
+<a href="{% url 'book_list' %}">Back</a>
+{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+{% extends 'books/base.html' %}
+{% block content %}
+<a href="{% url 'add_book' %}">Add Book</a>
+<form method="GET">
+    <div>
+        <input type="text" name="search" placeholder="Search by title or author">
+    </div>
+    <div>
+        <select name="status">
+            <option value="">All</option>
+            <option value="available">Available</option>
+            <option value="unavailable">Unavailable</option>
+        </select>
+    </div>
+    <div>
+        <button>
+            Search
+        </button>
+    </div>
+</form>
+<table>
+<thead>
+<tr>
+    <th>Title</th>
+    <th>Author</th>
+    <th>Price</th>
+    <th>Published</th>
+    <th>Status</th>
+    <th>Actions</th>
+</tr>
+</thead>
+<tbody>
+{% for book in books %}
+<tr>
+<td>{{ book.title }}</td>
+<td>{{ book.author }}</td>
+<td>{{ book.price }}</td>
+<td>{{ book.published_date }}</td>
+<td>
+{% if book.available %}
+Available
+{% else %}
+Unavailable
+{% endif %}
+</td>
+<td>
+<a href="{% url 'book_detail' book.id %}">View</a>
+<a href="{% url 'edit_book' book.id %}" >Edit</a>
+<a href="{% url 'delete_book' book.id %}">Delete</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}
+</body>
+</html>
